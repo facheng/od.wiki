@@ -1,1 +1,4 @@
-Welcome to the od wiki!
+Schedule# 
+7/19 ~ 7/23: reading the 
+
+
