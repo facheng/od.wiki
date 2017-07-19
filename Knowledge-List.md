@@ -6,13 +6,14 @@
   - Connection
   - Transaction
 - points:(Hibernate)
-  - 配置
+  - 读取配置
   - hibernate 4种状态 
+  - 查询
+  - 数据更新/删除
   - 1/2 级缓存
-  - 连接池
   - 事务+并发控制
   - 锁
-  - 查询
   - 拦截器+ hibernate回调
+  - 连接池
 ### Spring
 ### Domain driven design
