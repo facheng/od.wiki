@@ -1,7 +1,12 @@
 ### JPA(Hibernate)
 - preparation: https://www.quora.com/What-are-the-best-way-to-learn-Spring-Hibernate-Framework-for-a-Java-# # beginner
 - resource: https://www.javatpoint.com/hibernate-tutorial
-- points:
+- points:(JDBC-Hibernate)
+  - 配置
+  - Statement
+  - Connection
+  - Transaction
+- points:(Hibernate)
   - hibernate 4种状态 
   - 1/2 级缓存
   - 连接池
