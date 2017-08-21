@@ -1,9 +1,6 @@
 
 
-
-DefaultMergeEventListener
-
-DefaultSaveOrUpdateEventListener.java
+DefaultMergeEventListener.java
 
     protected void entityIsDetached(SaveOrUpdateEvent event) {
 
@@ -30,6 +27,25 @@ DefaultSaveOrUpdateEventListener.java
 
 
 DefaultMergeEventListener.java
+
+    public void onMerge(MergeEvent event, Map copiedAlready) throws HibernateException {
+    ......
+    switch ( entityState ) {
+	case DETACHED:
+		entityIsDetached( event, copyCache );
+		break;
+	case TRANSIENT:
+		entityIsTransient( event, copyCache );
+		break;
+	case PERSISTENT:
+		entityIsPersistent( event, copyCache );
+		break;
+	default: //DELETED
+		throw new ObjectDeletedException("deleted instance passed to merge",								null,getLoggableName( event.getEntityName(), entity ));
+	}
+    ......
+    }
+
 
     private void saveTransientEntity(
 			Object entity,
