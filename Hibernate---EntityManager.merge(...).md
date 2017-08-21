@@ -2,31 +2,6 @@
 
 DefaultMergeEventListener.java
 
-    protected void entityIsDetached(SaveOrUpdateEvent event) {
-
-		LOG.trace( "Updating detached instance" );
-
-		if ( event.getSession().getPersistenceContext().isEntryFor( event.getEntity() ) ) {
-			//TODO: assertion only, could be optimized away
-			throw new AssertionFailure( "entity was persistent" );
-		}
-
-		Object entity = event.getEntity();
-
-		EntityPersister persister = event.getSession().getEntityPersister( event.getEntityName(), entity );
-
-		event.setRequestedId(
-				getUpdateId(
-						entity, persister, event.getRequestedId(), event.getSession()
-				)
-		);
-
-		performUpdate( event, entity, persister );
-
-	}
-
-
-DefaultMergeEventListener.java
 
     public void onMerge(MergeEvent event, Map copiedAlready) throws HibernateException {
     ......
@@ -43,6 +18,22 @@ DefaultMergeEventListener.java
 	default: //DELETED
 		throw new ObjectDeletedException("deleted instance passed to merge",								null,getLoggableName( event.getEntityName(), entity ));
 	}
+    ......
+    }
+
+    protected void entityIsDetached(MergeEvent event, Map copyCache) {
+        if ( result == null ) {
+			//TODO: we should throw an exception if we really *know* for sure
+			//      that this is a detached instance, rather than just assuming
+			//throw new StaleObjectStateException(entityName, id);
+
+			// we got here because we assumed that an instance
+			// with an assigned id was detached, when it was
+			// really persistent
+			entityIsTransient( event, copyCache );
+		}
+		else {
+			( (MergeContext) copyCache ).put( entity, result, true ); //before cascade!
     ......
     }
 
