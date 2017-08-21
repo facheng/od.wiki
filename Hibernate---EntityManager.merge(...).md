@@ -21,7 +21,9 @@ DefaultMergeEventListener.java
     ......
     }
 
+
     protected void entityIsDetached(MergeEvent event, Map copyCache) {
+    ......
         if ( result == null ) {
 			//TODO: we should throw an exception if we really *know* for sure
 			//      that this is a detached instance, rather than just assuming
@@ -36,6 +38,7 @@ DefaultMergeEventListener.java
 			( (MergeContext) copyCache ).put( entity, result, true ); //before cascade!
     ......
     }
+
 
 
     private void saveTransientEntity(
