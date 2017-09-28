@@ -6,10 +6,10 @@
   - hibernate 4种状态 (/)
   - 查询
   - 数据更新删除
-  - 1/2 级缓存
-  - 事务+并发控制
-  - 锁
-  - 拦截器+ hibernate回调
-  - 连接池
+  - 1/2 级缓存 - Wangfacheng
+  - 事务+并发控制 - Posse
+  - 锁 - Wangfacheng
+  - 拦截器+ hibernate回调 - Bert
+  - 连接池 - Edward
 ### Spring
 ### Domain driven design
